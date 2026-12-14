@@ -60,6 +60,9 @@
     background:rgba(224,107,107,.12);color:var(--danger);border:1px solid rgba(224,107,107,.3)}
   .hint{color:var(--muted);font-size:12.5px;margin:14px 0 0;line-height:1.5}
   .hide{display:none}
+  .code{font:700 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;
+    text-align:center;padding:14px;margin:16px 0 4px;border-radius:14px;
+    border:1px dashed var(--muted)}
 </style>
 </head>
 <body>
@@ -84,6 +87,12 @@
       <a class="btn btn-amber" id="open">Open in the 1805 app</a>
       <a class="btn btn-ghost" data-app-store rel="noopener noreferrer">Get the app</a>
       <p class="hint">Don't have the app yet? Install it, then scan the café's QR code again — or come back to this page and tap “Open in the 1805 app”.</p>
+      <!-- Scan to earn (0151): shown only when the link carries a well-formed receipt code. -->
+      <div id="claim" class="hide">
+        <p>Your receipt code for the order you just paid for:</p>
+        <div class="code" id="claim-code"></div>
+        <p class="hint">Keep this page open. After installing the app and joining this café, go to Rewards → “Got a receipt code from the counter? Enter it” and type this code to get the order's points. Codes stop working after a while, so claim it today.</p>
+      </div>
     </section>
 
     <!-- Anything else: no ?store=, more than one, or not a UUID. Nothing is guessed. -->
@@ -117,6 +126,17 @@ const APP_LINK = "brew1805://join?store=";
 // a link at all.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Scan to earn (0151): exactly one `claim`, twelve characters of the receipt-code alphabet
+// (no I, O, 0 or 1) once case, spaces and dashes are folded — SaleClaimCode's rule. Anything
+// else is ignored and the page is an ordinary join page.
+const CLAIM = /^[A-HJ-NP-Z2-9]{12}$/;
+function claimFromLocation() {
+  const all = new URLSearchParams(location.search).getAll("claim");
+  if (all.length !== 1) return null;
+  const claim = all[0].toUpperCase().replace(/[\s-]/g, "");
+  return CLAIM.test(claim) ? claim : null;
+}
+
 // Exactly one `store`, and it must be a UUID. Two of them is a link built by hand, and
 // picking either would be a guess — the same rule the app applies.
 function storeFromLocation() {
@@ -132,9 +152,15 @@ const store = storeFromLocation();
 if (store === null) {
   document.getElementById("broken").classList.remove("hide");
 } else {
-  // The one place the store id goes.
-  const appLink = APP_LINK + store;
+  // The one place the store id goes — and the receipt code, already validated above.
+  const claim = claimFromLocation();
+  const appLink = APP_LINK + store + (claim ? "&claim=" + claim : "");
   document.getElementById("open").href = appLink;
+  if (claim) {
+    document.getElementById("claim-code").textContent =
+      claim.slice(0, 4) + "-" + claim.slice(4, 8) + "-" + claim.slice(8);
+    document.getElementById("claim").classList.remove("hide");
+  }
   document.getElementById("ready").classList.remove("hide");
 
   // Try the app once, by itself. "Once" is remembered in this history entry's state —
