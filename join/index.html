@@ -105,7 +105,7 @@
 
     <noscript>
       <div class="sub">Join a café</div>
-      <p>This page needs JavaScript to open the café in the 1805 app. Turn it on and reload, or search for “1805” in the App Store and scan the café's QR code from inside the app.</p>
+      <p>This page needs JavaScript to open the café in the 1805 app. Turn it on and reload, or search for “1805” in the App Store or Google Play and scan the café's QR code from inside the app.</p>
     </noscript>
   </main>
 </div>
@@ -117,6 +117,13 @@
 // moves (a different storefront, a campaign link).
 // ---------------------------------------------------------------------------------------
 const APP_STORE_URL = "https://apps.apple.com/app/id6791081952";
+
+// The Android customer app (BrewCustomerAndroid, applicationId com.alphaton.brewcustomer).
+// An Android phone gets Google Play, never the App Store: Apple's page is a dead end there.
+const ANDROID_PACKAGE = "com.alphaton.brewcustomer";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=" + ANDROID_PACKAGE;
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const STORE_URL = IS_ANDROID ? PLAY_STORE_URL : APP_STORE_URL;
 
 // The app's own scheme, as the app parses it (SourcesCustomer/Shop/JoinLink.swift).
 const APP_LINK = "brew1805://join?store=";
@@ -146,7 +153,16 @@ function storeFromLocation() {
   return UUID.test(store) ? store : null;
 }
 
-for (const link of document.querySelectorAll("[data-app-store]")) link.href = APP_STORE_URL;
+for (const link of document.querySelectorAll("[data-app-store]")) link.href = STORE_URL;
+
+// On Android the app is opened with an intent: link naming its package, so a phone without
+// the app goes straight to Google Play (browser_fallback_url) instead of to a scheme nothing
+// answers. With the app installed and assetlinks.json live, the QR's https link opens the
+// app before this page ever loads; this is the path for everyone else.
+function androidIntent(query) {
+  return "intent://join?" + query + "#Intent;scheme=brew1805;package=" + ANDROID_PACKAGE +
+    ";S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) + ";end";
+}
 
 const store = storeFromLocation();
 if (store === null) {
@@ -154,7 +170,8 @@ if (store === null) {
 } else {
   // The one place the store id goes — and the receipt code, already validated above.
   const claim = claimFromLocation();
-  const appLink = APP_LINK + store + (claim ? "&claim=" + claim : "");
+  const query = "store=" + store + (claim ? "&claim=" + claim : "");
+  const appLink = IS_ANDROID ? androidIntent(query) : APP_LINK + query.slice("store=".length);
   document.getElementById("open").href = appLink;
   if (claim) {
     document.getElementById("claim-code").textContent =
