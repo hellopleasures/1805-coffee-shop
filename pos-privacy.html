@@ -58,7 +58,7 @@
       <b>1805 POS</b>
     </div>
     <h1>Privacy Policy</h1>
-    <p class="meta">1805 POS — the register app for coffee shops · Effective November 18, 2026</p>
+    <p class="meta">1805 POS — the register app for coffee shops · Effective December 20, 2026</p>
 
     <p>This policy explains what information the 1805 POS register app ("the app") and the service behind it handle, why, and what you can do about it. The service is operated by 1805 Coffee Shop, Laur, Nueva Ecija, Philippines ("we", "us", "the platform").</p>
 
@@ -74,10 +74,12 @@
       <tr><td>Staff roster</td><td>Each staff member's name and role, and their PIN stored only as a salted hash — the PIN itself is never stored and cannot be shown back to anyone.</td><td>So staff can sign in at the counter and sales can be attributed.</td></tr>
       <tr><td>Business records</td><td>Menu and prices, inventory, orders and sales, payments and refunds recorded against them, expenses, shifts, and an audit trail of sensitive actions (voids, refunds, discounts).</td><td>These are the shop's own books; keeping them is what the app is for.</td></tr>
       <tr><td>Payment connection</td><td>If a shop connects its own PayMongo account for QR Ph payments: the PayMongo secret key and webhook secret the shop enters. They are stored on the server where no app, staff member or viewer can read them back; the app only ever shows whether an account is connected. A replaced or disconnected account's secrets are erased 30 days after it is retired.</td><td>To create QR Ph payment codes on the shop's own merchant account and confirm when they are paid.</td></tr>
+      <tr><td>Shop location and delivery settings</td><td>If a shop turns on delivery: the point the owner pins on the map as the shop's location, the delivery fees, and how far the shop delivers. Outside the shop and the people it has given view access, the pin and the fees can be read only by the apps of the shop's own signed-in customers.</td><td>To work out each delivery fee and whether a customer's address is within reach.</td></tr>
       <tr><td>Device information</td><td>A push notification token for each device that turns notifications on, and an identifier for the device's queue of unsent sales.</td><td>To alert the register to a new online order or a closed shift, and to apply offline sales exactly once.</td></tr>
       <tr><td>People given view access</td><td>The email address of anyone the owner invites as a read-only viewer (for example an accountant or a partner), and whether they accepted.</td><td>To let the owner share, and withdraw, read-only access.</td></tr>
     </table></div>
     <p>The app uses the device camera only to scan a customer's member QR code at the counter; images are not saved or uploaded. The app keeps a copy of the shop's menu, staff, settings and customers on the device so it can keep selling without a connection, and a queue of sales made offline until they reach the server.</p>
+    <p>The app reads the device's location only when someone taps "Use my location" while pinning the shop on the map, and only while the app is in use. It moves the pin to where the device is; nothing is stored except the pin the owner saves. The register is not tracked and location is never read in the background.</p>
     <p>We do not use advertising or analytics trackers in the app, we do not track you across other companies' apps or websites, and we do not sell personal information.</p>
 
     <h2>2. Information a shop handles about its customers</h2>
@@ -87,6 +89,7 @@
       <li>Purchase history at that shop: orders, what was bought, how it was paid, pickup times and any notes the customer typed.</li>
       <li>Loyalty points, rewards, referral and game activity at that shop.</li>
       <li>Wallet (store credit) balance and its history of top-ups, spending and refunds at that shop, and gifts sent or received.</li>
+      <li>For a delivery order: the point the customer pinned on the map, the address and note they typed, and a phone number the rider can call. The register shows these to the shop's staff, prints them on the slip that goes out with the order, and lets staff send them to the shop's rider through a messaging app the shop chooses. What that messaging app and the rider do with them is under the shop's control, not ours.</li>
       <li>Push notification tokens for the customer's own devices, used to tell them about their orders.</li>
     </ul>
     <p>Each shop's records are kept separate from every other shop's. A customer who uses more than one shop has a separate record, balance and history at each, and one shop cannot see another's.</p>
@@ -108,8 +111,12 @@
       <tr><td>PayMongo</td><td>Processes QR Ph payments.</td><td>The amount, a short description naming the shop and the purpose, and a reference. Payers pay from their own bank or e-wallet app; we never receive their bank or e-wallet credentials. Where a shop has connected its own PayMongo account, that shop is PayMongo's merchant for those payments.</td></tr>
       <tr><td>Apple (Apple Push Notification service)</td><td>Delivers notifications to iPhone and iPad.</td><td>The device token and the notification text (for example a shop's name and an order number).</td></tr>
       <tr><td>Google (Firebase Cloud Messaging)</td><td>Delivers notifications to Android devices, only where a shop's customer has registered one.</td><td>The device token and the notification text.</td></tr>
+      <tr><td>Apple (Apple Maps), on iPhone and iPad</td><td>Draws the map and finds addresses where a shop pins its location or a customer pins a delivery address. Opens directions when staff tap Directions and choose Apple Maps.</td><td>The area of the map viewed, what is typed into the search box and the pin's position. For directions, the delivery pin's position. No names, phone numbers or order details.</td></tr>
+      <tr><td>OpenStreetMap, on Android</td><td>Supplies the map images.</td><td>Which part of the map is requested, and the device's internet address. No names, phone numbers or order details.</td></tr>
+      <tr><td>Google (address lookup on Android, and Google Maps)</td><td>Finds addresses on Android devices that use Google's location service. Opens directions when staff tap Directions and choose Google Maps.</td><td>What is typed into the search box and the pin's position. For directions, the delivery pin's position. No names, phone numbers or order details.</td></tr>
+      <tr><td>Surplus Intelligence, and the AI model provider it routes a request to</td><td>Answers the questions a shop owner asks the Assistant. Used only when an owner asks a question; the feature is off for everyone else.</td><td>The owner's questions and the shop's own figures needed to answer them: sales, menu, stock and expense figures, customer and loyalty <b>totals</b>, and staff first names where a breakdown by staff is asked for. Customer names, phone numbers, emails and member codes are never sent. The conversation is not stored on our servers.</td></tr>
     </table></div>
-    <p>Because the hosting provider and the notification services operate outside the Philippines, information is transferred to and stored in other countries, including Singapore. We remain responsible for information we send to our providers.</p>
+    <p>Because the hosting provider, the notification services, the map services and the Assistant's providers operate outside the Philippines, information is transferred to and stored in other countries, including Singapore. We remain responsible for information we send to our providers.</p>
     <p>We disclose information to others only when the law requires it, or to the people a shop owner has chosen to share with (invited viewers see the shop's sales, inventory and reports read-only, and never see staff PIN hashes or payment secrets).</p>
 
     <h2>5. How information is protected</h2>
@@ -124,7 +131,7 @@
     <h2>6. How long information is kept</h2>
     <ul>
       <li><b>A shop's account and records</b> are kept for as long as the store account exists.</li>
-      <li><b>A customer who deletes their account</b> in the customer app has their sign-in removed and their record at each shop anonymised: name, phone, email and photo are cleared and loyalty points and wallet balance are forfeited. The orders themselves remain with the shop as business records of sales that took place, no longer linked to a person's contact details.</li>
+      <li><b>A customer who deletes their account</b> in the customer app has their sign-in removed and their record at each shop anonymised: name, phone, email and photo are cleared and loyalty points and wallet balance are forfeited. Delivery addresses, map pins, rider notes and delivery phone numbers on their past orders are erased; the delivery fee and distance remain. The orders themselves remain with the shop as business records of sales that took place, no longer linked to a person's contact details.</li>
       <li><b>Notification tokens</b> are removed when the device stops accepting them, when their lease expires, or when the account is deleted.</li>
       <li><b>Backups</b> made by our hosting provider may retain deleted data for up to 30 days before it is overwritten.</li>
     </ul>
