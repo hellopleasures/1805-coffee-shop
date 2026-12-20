@@ -21,16 +21,19 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="date">1805 Coffee Shop app · Effective December 20, 2026</p>
+  <p class="date">1805 Coffee Shop app · Effective December 21, 2026</p>
 
-  <p>This policy describes how the 1805 Coffee Shop app for iPhone and Android ("the app", "we") collects and uses your information. The app exists to let you order ahead, pay, have an order delivered, and earn loyalty rewards at 1805 Coffee Shop.</p>
+  <p>This policy describes how the 1805 Coffee Shop app for iPhone and Android ("the app", "we") collects and uses your information. The app exists to let you order ahead, pay, keep a wallet balance, send a drink to a friend, have an order delivered, and earn loyalty rewards at 1805 Coffee Shop.</p>
 
   <h2>What we collect</h2>
   <ul>
     <li><strong>Account details</strong> — your name, email address, and mobile number, provided when you create an account.</li>
     <li><strong>Orders and purchases</strong> — the items you order, pickup times, amounts paid, and your order history.</li>
     <li><strong>Loyalty data</strong> — points earned and redeemed, and rewards claimed.</li>
-    <li><strong>Push notification token</strong> — a device identifier used solely to send you order-status updates, if you allow notifications.</li>
+    <li><strong>Wallet</strong> — only if you load your 1805 wallet: each top-up (its amount, date and payment reference) and a statement of everything added to or spent from your balance, with the order each payment was for.</li>
+    <li><strong>Gifts</strong> — only if you send or receive a drink: the drink, the amount paid, the name of the person it is for, any message written with it, and when it was received and used.</li>
+    <li><strong>Profile photo</strong> — only if you add one: a small, resized copy of the picture you choose.</li>
+    <li><strong>Push notification token</strong> — a device identifier used solely to send you notifications about your orders, gifts and rewards, if you allow notifications.</li>
     <li><strong>Delivery details</strong> — only if you choose cash on delivery: the point you pin on the map, the address and any note you type for the rider, and a phone number the rider can call. They are saved with that order.</li>
     <li><strong>Your location</strong> — only if you tap "Use my location" on the delivery map and allow it. The app uses it to move the map pin to where you are. It is read only while you are using the app, never in the background, and you can pin your address by hand instead.</li>
   </ul>
@@ -40,12 +43,28 @@
     <li>To prepare and hand over your orders.</li>
     <li>To work out the delivery fee, check that your address is within the shop's delivery distance, and bring a delivery order to your door.</li>
     <li>To credit loyalty points and let you redeem rewards.</li>
-    <li>To notify you when your order status changes.</li>
+    <li>To keep your wallet balance, take payment from it in the app or at the counter, and return refunds to it.</li>
+    <li>To bring a gifted drink to the person it is for and let them use it on an order.</li>
+    <li>To show your photo on your profile, and to a member checking they have the right person before sending you a drink.</li>
+    <li>To notify you when your order status changes or a drink has been sent to you.</li>
     <li>To provide customer support and process refunds.</li>
   </ul>
 
   <h2>Payments</h2>
-  <p>QR Ph payments are processed by <a href="https://www.paymongo.com">PayMongo</a>, a licensed Philippine payment processor. Your payment is completed inside your own e-wallet or banking app (such as GCash or Maya) — we never see or store your e-wallet credentials, card numbers, or banking details. We receive only confirmation that a payment succeeded, its amount, and a payment reference.</p>
+  <p>QR Ph payments, including wallet top-ups and gifts, are processed by <a href="https://www.paymongo.com">PayMongo</a>, a licensed Philippine payment processor. Your payment is completed inside your own e-wallet or banking app (such as GCash or Maya) — we never see or store your e-wallet credentials, card numbers, or banking details. We receive only confirmation that a payment succeeded, its amount, and a payment reference.</p>
+
+  <h2>Your wallet</h2>
+  <p>Your wallet is a prepaid balance held at the shop where you loaded it. You add money by QR Ph, the same way you pay for an order, and the balance can pay for orders in the app or at the counter. Staff see your balance when they look up your member record at the register.</p>
+  <p>We keep a record of every top-up and of everything added to or taken from the balance, so that you can read your statement in the app and the shop can account for the money it holds for you. A refund returned to you as wallet credit appears there too.</p>
+
+  <h2>Sending a drink</h2>
+  <p>When you send someone a drink, they see your name, the drink and any message you wrote. You see whether it has reached them and whether it has been used. The shop sees gifts that are bought and used, as it does orders.</p>
+  <p>You can pass a gift on as a code, or send it straight to a friend's account by typing their full name. If the name exactly matches a member of the same shop, the app shows you that member's name and profile photo so you can confirm it is the right person. The same is true the other way round: <strong>another member who already knows your full name can find that you have an account at the shop and see your name and profile photo.</strong> Part of a name finds nothing, and the number of lookups a member can make is limited.</p>
+  <p>If a drink is sent straight to your account and you allow notifications, you get one that names the sender and the drink.</p>
+
+  <h2>Profile photo</h2>
+  <p>A profile photo is optional. You choose it with your phone's own photo picker, so the app receives only the one picture you pick; it has no access to the rest of your photos or to your camera. The app shrinks the picture on your phone and uploads only that small copy.</p>
+  <p>The photo is shown on your profile, is visible to the shop with your member record, and is shown to a member who looks you up by your full name to send you a drink. It is stored at a long, random web address that is not listed anywhere. That address is not protected by a password, so anyone who has it can open the picture. When you change or remove your photo, the old picture is deleted.</p>
 
   <h2>Delivery and maps</h2>
   <p>When you move the pin on the delivery map, its position is sent to our server to work out the distance from the shop and the delivery fee. It is saved only when you send a delivery order, together with the address, note and phone number you entered.</p>
@@ -54,7 +73,7 @@
   <p>On Android, a delivery address you have entered stays with your unsent basket on the phone until the order is sent or the basket is emptied.</p>
 
   <h2>Where your data lives</h2>
-  <p>Your data is stored securely with <a href="https://supabase.com">Supabase</a>, our cloud database provider, protected by row-level security so your records are only accessible to you and the store.</p>
+  <p>Your data is stored securely with <a href="https://supabase.com">Supabase</a>, our cloud database provider, protected by row-level security so your records are only accessible to you and the store. Profile photos are kept in Supabase's file storage, as described under "Profile photo".</p>
 
   <h2>What we don't do</h2>
   <ul>
@@ -65,7 +84,7 @@
   </ul>
 
   <h2>Deleting your account</h2>
-  <p>You can delete your account at any time in the app: <strong>Profile → Delete account</strong>. This removes your sign-in and personal details immediately. Loyalty points are forfeited; completed orders remain in the store's sales records as required for accounting. Delivery addresses, map pins, rider notes and delivery phone numbers saved with your past orders are erased; the delivery fee and distance stay with the order.</p>
+  <p>You can delete your account at any time in the app: <strong>Profile → Delete account</strong>. This removes your sign-in and personal details immediately. Loyalty points and any money left in your wallet are forfeited, and your profile photo is deleted. Completed orders, wallet top-ups and wallet payments remain in the store's records as required for accounting, no longer under your name. Gifts you received and have not used are lost. Gifts you sent stay with the people you sent them to, with your message, shown as from "Deleted customer"; a drink that was sent to you stays in the sender's list under the name it was sent to. Delivery addresses, map pins, rider notes and delivery phone numbers saved with your past orders are erased; the delivery fee and distance stay with the order.</p>
 
   <h2>Children</h2>
   <p>The app is not directed at children under 13, and we do not knowingly collect data from them.</p>
