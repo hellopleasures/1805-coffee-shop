@@ -33,7 +33,7 @@
     <li><strong>Wallet</strong> — only if you load your 1805 wallet: each top-up (its amount, date and payment reference) and a statement of everything added to or spent from your balance, with the order each payment was for.</li>
     <li><strong>Gifts</strong> — only if you send or receive a drink: the drink, the amount paid, the name of the person it is for, any message written with it, and when it was received and used.</li>
     <li><strong>Profile photo</strong> — only if you add one: a small, resized copy of the picture you choose.</li>
-    <li><strong>Push notification token</strong> — a device identifier used solely to send you notifications about your orders, gifts and rewards, if you allow notifications.</li>
+    <li><strong>Push notification token</strong> — an identifier for the app on your phone, issued by Apple on iPhone and by Google on Android, used solely to send you notifications about your orders, gifts and rewards.</li>
     <li><strong>Delivery details</strong> — only if you choose cash on delivery: the point you pin on the map, the address and any note you type for the rider, and a phone number the rider can call. They are saved with that order.</li>
     <li><strong>Your location</strong> — only if you tap "Use my location" on the delivery map and allow it. The app uses it to move the map pin to where you are. It is read only while you are using the app, never in the background, and you can pin your address by hand instead.</li>
   </ul>
@@ -71,6 +71,11 @@
   <p>The shop's staff see those details with your order, and the shop passes them to the rider who brings it, which may be through a messaging app the shop uses. The address, note and number are printed on the slip that goes out with the order.</p>
   <p>The map and its address search come from your phone's map service: Apple Maps on iPhone; on Android, map images from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and address lookup from the phone's own location service (Google on most phones). These services receive the area of the map you look at, what you type into the search box and the position of the pin, along with your device's internet address as with any request. We do not send them your name, your account or your order.</p>
   <p>On Android, a delivery address you have entered stays with your unsent basket on the phone until the order is sent or the basket is emptied.</p>
+
+  <h2>Notifications</h2>
+  <p>Notifications reach your phone through the delivery service of the company behind it: Apple's push notification service on iPhone, and <a href="https://firebase.google.com/support/privacy">Google's Firebase Cloud Messaging</a> on Android. To send you one, our server hands that service the app's notification identifier for your phone and the notification itself: its wording (for example that your order is ready, with its number, or which friend sent you a drink), the shop's name and a reference to the order. Apple and Google handle this under their own privacy policies.</p>
+  <p>On iPhone, the identifier is created only if you allow notifications; the live order card on your Lock Screen, if you have Live Activities turned on, uses an identifier of its own for that order. On Android, Google issues it when you sign in to the app and we store it with your account whether or not you allow notifications to be shown; turning notifications off in your phone's settings stops them from appearing.</p>
+  <p>We remove the identifier from our server when you sign out or delete your account. The Android app uses Google's service only to deliver notifications: it contains no Google Analytics and no advertising software.</p>
 
   <h2>Where your data lives</h2>
   <p>Your data is stored securely with <a href="https://supabase.com">Supabase</a>, our cloud database provider, protected by row-level security so your records are only accessible to you and the store. Profile photos are kept in Supabase's file storage, as described under "Profile photo".</p>
